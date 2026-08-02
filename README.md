@@ -16,8 +16,9 @@ This repository implements autonomous aerial state estimation by fusing high-rat
 ---
 
 ## ⚙️ System Architecture
-
+```text 
 
 [ Camera Sensor Stream ]  ---> [ Feature Detection & Optical Flow ] ──┐
                                                                       ├──> [ Extended Kalman Filter / MSCKF ] ---> [ Published 6-DOF Pose ]
 [ 6-DOF IMU Measurements ] ---> [ High-Frequency State Prediction ] ──┘
+``` 
