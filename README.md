@@ -76,3 +76,44 @@ visual-inertial-odometry-uav/
 ├── README.md              # Documentation
 ├── package.xml            # ROS 2 package manifest
 └── setup.py               # Package executable setup
+```
+
+---
+
+## 🚀 Quick Start Guide
+
+1. Clone & Build
+Navigate to your ROS 2 workspace src directory and clone the repository:
+```text
+cd ~/colcon_ws/src
+git clone [https://github.com/hazem-a17/visual-inertial-odometry-uav.git](https://github.com/hazem-a17/visual-inertial-odometry-uav.git)
+```
+Install dependencies and build with colcon:
+```text
+cd ~/colcon_ws
+rosdep install --from-paths src --ignore-src -r -y
+colcon build --packages-select px4_vio
+source install/setup.bash
+```
+
+2. Run the VIO Node
+Launch the VIO estimation node:
+```text
+ros2 run px4_vio vio_node
+```
+
+---
+
+##📡 Subscribed & Published Topics
+
+| Topic | Type | Description |
+| :--- | :--- | :--- |
+| `/world/.../camera_left/image` | `sensor_msgs/msg/Image` | Left camera feed |
+| `/world/.../camera_right/image` | `sensor_msgs/msg/Image` | Right camera feed |
+| `/world/.../imu_sensor/imu` | `sensor_msgs/msg/Imu` | High-rate IMU measurement |
+| `/msckf/pose` | `geometry_msgs/msg/PoseStamped` | Estimated 6-DOF UAV state output |
+
+---
+
+## 📄 License
+This project is licensed under the MIT License.
