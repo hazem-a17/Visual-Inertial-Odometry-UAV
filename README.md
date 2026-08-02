@@ -16,9 +16,38 @@ This repository implements autonomous aerial state estimation by fusing high-rat
 ---
 
 ## ⚙️ System Architecture
-```text 
+```text
+┌────────────────────────┐         ┌────────────────────────┐
+│   Camera Sensor Stream │         │ 6-DOF IMU Measurements │
+└───────────┬────────────┘         └───────────┬────────────┘
+            │                                  │
+            ▼                                  ▼
+┌────────────────────────┐         ┌────────────────────────┐
+│   Feature Detection    │         │     High-Frequency     │
+│     & Optical Flow     │         │    State Prediction    │
+└───────────┬────────────┘         └───────────┬────────────┘
+            │                                  │
+            └────────────────┬─────────────────┘
+                             │
+                             ▼
+              ┌─────────────────────────────┐
+              │ Extended Kalman Filter /    │
+              │         MSCKF Node          │
+              └──────────────┬──────────────┘
+                             │
+                             ▼
+                 Published 6-DOF Pose
 
-[ Camera Sensor Stream ]  ---> [ Feature Detection & Optical Flow ] ──┐
-                                                                      ├──> [ Extended Kalman Filter / MSCKF ] ---> [ Published 6-DOF Pose ]
-[ 6-DOF IMU Measurements ] ---> [ High-Frequency State Prediction ] ──┘
-``` 
+```
+---
+## ✨ Key Features
+
+⚡ High-Frequency State Estimation: IMU prediction loop running at high sampling rates to propagate body orientation and velocity.
+
+👁️ Feature Tracking & Drift Correction: Robust feature detection (Lucas-Kanade optical flow) and stereo triangulation to constrain spatial drift.
+
+🛡️ Outlier Rejection: Innovation thresholding and robust filtering to discard faulty visual tracks.
+
+🤖 ROS 2 & PX4 Integration: Seamless bridge via MAVROS, ROS 2 middleware, and Gazebo simulation topics.
+---
+
