@@ -1,30 +1,23 @@
-# Visual-Inertial-Odometry-UAV 🚁 Eye-in-the-Sky VIO State Estimator
+# Visual-Inertial-Odometry-UAV
 
-A lightweight, high-frequency **Visual-Inertial Odometry (VIO)** state estimation system designed for autonomous UAVs operating in **GPS-denied environments**. Fuses stereo/monocular visual features with 6-DOF IMU acceleration and angular velocity using MSCKF (Multi-State Constraint Kalman Filter) dynamics.
+A lightweight, real-time Visual-Inertial Odometry (VIO) implementation that fuses monocular camera streams with IMU measurements to deliver high-frequency, drift-resistant 6-DOF state estimation for autonomous UAV systems.
+
+---
+
+## 🚁 Project Overview
+
+This repository implements autonomous aerial state estimation by fusing high-rate IMU angular velocity and acceleration with visual feature tracking. The system enables real-time 6-DOF pose estimation for UAVs operating in GPS-denied environments.
+
+### Key Features
+* **High-Frequency State Estimation:** IMU prediction loop running at high sampling rates.
+* **Feature Tracking & Drift Correction:** Robust feature detection and optical flow tracking to constrain position and orientation drift.
+* **ROS 2 & PX4 Integration:** Seamless bridge via MAVROS and ROS 2 middleware.
 
 ---
 
 ## ⚙️ System Architecture
 
 ```text
-       ┌────────────────────────┐         ┌────────────────────────┐
-       │   Stereo / Mono Cam    │         │      6-DOF IMU         │
-       │   (10 - 30 Hz Streams) │         │    (100 - 200 Hz)       │
-       └───────────┬────────────┘         └───────────┬────────────┘
-                   │                                  │
-                   ▼                                  ▼
-       ┌────────────────────────┐         ┌────────────────────────┐
-       │ LK Optical Flow &      │         │ High-Frequency IMU     │
-       │ Triangulation Update   │         │ Integration Prediction │
-       └───────────┬────────────┘         └───────────┬────────────┘
-                   │                                  │
-                   └────────────────┬─────────────────┘
-                                    │
-                                    ▼
-                      ┌───────────────────────────┐
-                      │    MSCKF State Filter     │
-                      │ 6-DOF Position & Pose Pub │
-                      └─────────────┬─────────────┘
-                                    │
-                                    ▼
-                         /msckf/pose [PoseStamped]
+[ Camera Sensor Stream ]  ---> [ Feature Detection & Optical Flow ] ──┐
+                                                                      ├──> [ Extended Kalman Filter / MSCKF ] ---> [ Published 6-DOF Pose ]
+[ 6-DOF IMU Measurements ] ---> [ High-Frequency State Prediction ] ──┘
