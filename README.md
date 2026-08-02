@@ -49,5 +49,14 @@ This repository implements autonomous aerial state estimation by fusing high-rat
 🛡️ Outlier Rejection: Innovation thresholding and robust filtering to discard faulty visual tracks.
 
 🤖 ROS 2 & PX4 Integration: Seamless bridge via MAVROS, ROS 2 middleware, and Gazebo simulation topics.
+
 ---
+## 🛠️ Hardware & Environment Requirements
+
+ | Component / Dependency | Recommended Specification |
+| :--- | :--- |
+| **Operating System** | Ubuntu 24.04 LTS / Debian |
+| **Middleware** | ROS 2 (Jazzy / Humble) |
+| **Language & Libraries** | Python 3.10+, OpenCV (`cv2`), NumPy, SciPy, `cv_bridge` |
+| **Simulation Platform** | PX4 Autopilot, Gazebo Sim |
 
