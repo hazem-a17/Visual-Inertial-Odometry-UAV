@@ -4,7 +4,7 @@ A lightweight, real-time Visual-Inertial Odometry (VIO) implementation that fuse
 
 ---
 
-## 🚁 Project Overview
+##  Project Overview
 
 This repository implements autonomous aerial state estimation by fusing high-rate IMU angular velocity and acceleration with visual feature tracking. The system enables real-time 6-DOF pose estimation for UAVs operating in GPS-denied environments.
 
