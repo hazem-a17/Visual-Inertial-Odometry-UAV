@@ -60,3 +60,18 @@ This repository implements autonomous aerial state estimation by fusing high-rat
 | **Language & Libraries** | Python 3.10+, OpenCV (`cv2`), NumPy, SciPy, `cv_bridge` |
 | **Simulation Platform** | PX4 Autopilot, Gazebo Sim |
 
+---
+## 📂 Repository Structure
+
+visual-inertial-odometry-uav/
+├── config/
+│   └── config.py          # Camera parameters and noise settings
+├── resource/
+│   └── px4_vio            # ROS 2 package index marker
+├── src/
+│   ├── __init__.py        # Python package initialization
+│   └── vio.py             # MSCKF algorithm & ROS 2 node
+├── LICENSE                # MIT License
+├── README.md              # Documentation
+├── package.xml            # ROS 2 package manifest
+└── setup.py               # Package executable setup
