@@ -63,6 +63,7 @@ This repository implements autonomous aerial state estimation by fusing high-rat
 ---
 ## 📂 Repository Structure
 
+```text
 visual-inertial-odometry-uav/
 ├── config/
 │   └── config.py          # Camera parameters and noise settings
