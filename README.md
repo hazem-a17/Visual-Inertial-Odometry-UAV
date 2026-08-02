@@ -114,6 +114,16 @@ ros2 run px4_vio vio_node
 | `/msckf/pose` | `geometry_msgs/msg/PoseStamped` | Estimated 6-DOF UAV state output |
 
 ---
+## 📊 Performance & Drift Comparison
+
+### Frame 1: Initial State Alignment
+![Frame 1 Initial State](assets/frame1.jpeg)
+*Initial frame showing perfect alignment between VIO state estimation and ground truth.*
+
+### Frame 2: Post-Flight Drift Divergence
+![Frame 2 Post-Flight State](assets/frame2.jpeg)
+*Trajectory after flight displaying accumulated drift and uncertainty growth compared to ground truth.*
+---
 
 ## 📄 License
 This project is licensed under the MIT License.
