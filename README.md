@@ -3,7 +3,11 @@
 A lightweight, real-time Visual-Inertial Odometry (VIO) implementation that fuses monocular camera streams with IMU measurements to deliver high-frequency, drift-resistant 6-DOF state estimation for autonomous UAV systems.
 ---
 ## TEAM 
-This project was developed collaboratively by and [Hazem Abusalem](https://github.com/hazem-a17) and [Abdul Karim](https://github.com/abed2k) under the supervision of [EMS Elektronik ve Medikal Sistemler A.Ş. (EMS)](https://www.emselektronik.com/).
+
+
+This project was developed collaboratively by and [Hazem Abusalem](https://github.com/hazem-a17) and [Abdul Karim](https://github.com/abed2k) 
+under the supervision of [EMS Elektronik ve Medikal Sistemler A.Ş. (EMS)](https://www.emselektronik.com/).
+
 ---
 
 ## 📌 Table of Contents
