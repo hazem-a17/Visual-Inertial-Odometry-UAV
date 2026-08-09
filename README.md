@@ -6,7 +6,7 @@ A lightweight, real-time Visual-Inertial Odometry (VIO) implementation that fuse
 ## TEAM 
 
 
-This project was developed collaboratively by and [Hazem Abusalem](https://github.com/hazem-a17) and [Abdul Karim](https://github.com/abed2k) 
+This project was developed collaboratively by [Hazem Abusalem](https://github.com/hazem-a17) and [Abdul Karim](https://github.com/abed2k) 
 under the supervision of [EMS Elektronik ve Medikal Sistemler A.Ş. (EMS)](https://www.emselektronik.com/).
 
 ---
